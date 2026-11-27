@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://pgapybehdqap"]
+
+[ext_resource type="Texture2D" uid="uid://bstt0srnypoli" path="res://комната.png" id="1_88gup"]
+[ext_resource type="Script" uid="uid://diwavv1pqumgx" path="res://player.gd" id="2_4o3f6"]
+[ext_resource type="Texture2D" uid="uid://dq0pw151eq14q" path="res://SpiderManInsomniac.png" id="3_v5vuv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(1933, 757)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(144.25, 234)
+
+[node name="Room" type="Node2D" unique_id=1917057023]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1591763999]
+position = Vector2(965, 539)
+texture = ExtResource("1_88gup")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1130964366]
+position = Vector2(964, 542)
+zoom = Vector2(0.6, 0.6)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1823567353]
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls" unique_id=406405865]
+position = Vector2(967, -15)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls" unique_id=1680195448]
+position = Vector2(2886, 725)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls" unique_id=1607521721]
+position = Vector2(-959, 717)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls" unique_id=249173567]
+position = Vector2(978, 1443)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1820124579]
+script = ExtResource("2_4o3f6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1549383554]
+position = Vector2(1094, 862.00006)
+scale = Vector2(0.54600483, 0.53405994)
+texture = ExtResource("3_v5vuv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1072300179]
+position = Vector2(1090, 866)
+shape = SubResource("RectangleShape2D_yf5fn")
